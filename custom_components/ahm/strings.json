@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Allen & Heath AHM",
+        "description": "Connect to the AHM's TCP/IP control port. Use 51325 (plain TCP). TLS on 51327 is not supported yet.",
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "port": "[%key:common::config_flow::data::port%]"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AHM channels",
+        "description": "Which channels get mute switches and level sliders. Use numbers and ranges, e.g. `1-8, 12`. Leave blank for none. The `ahm_event` bus event is fired for every change the unit reports, whatever you pick here.",
+        "data": {
+          "inputs": "Inputs (1-64)",
+          "zones": "Zones (1-64)",
+          "control_groups": "Control groups (1-32)",
+          "presets": "Number of preset recall buttons (0-500)"
+        }
+      }
+    },
+    "error": {
+      "invalid_range": "Invalid channel list. Use numbers and ranges within the allowed limits, e.g. 1-8, 12."
+    }
+  },
+  "entity": {
+    "switch": {
+      "mute": {
+        "name": "{channel} mute"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "{channel} level"
+      }
+    },
+    "button": {
+      "preset_recall": {
+        "name": "Recall preset {preset}"
+      }
+    }
+  }
+}
