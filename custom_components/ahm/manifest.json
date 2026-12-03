@@ -1,12 +1,12 @@
 {
   "domain": "ahm",
   "name": "Allen & Heath AHM",
-  "codeowners": [],
+  "codeowners": ["@LIGHTITUPNZ-LTD"],
   "config_flow": true,
-  "documentation": "https://github.com/lightitupnz/ahm-ha",
+  "documentation": "https://github.com/LIGHTITUPNZ-LTD/AHM-to-HA",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/lightitupnz/ahm-ha/issues",
+  "issue_tracker": "https://github.com/LIGHTITUPNZ-LTD/AHM-to-HA/issues",
   "requirements": [],
   "version": "0.1.0"
 }
